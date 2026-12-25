@@ -45,4 +45,22 @@ public class AvailableTimeTests
         Assert.Contains($"Доступное время: {expected}", actual);
         Assert.Contains($"Осталось: {expected}", actual);
     }
+
+    [Theory]
+    [InlineData(0, 2, 0, 0)]
+    [InlineData(1, 2, 0, 0)]
+    [InlineData(199, 2, 0, 59)]
+    [InlineData(200, 2, 1, 0)]
+    [InlineData(204, 2, 1, 1)]
+    [InlineData(50000, 3, 166, 40)]
+    [InlineData(350, 4, 0, 52)]
+    [InlineData(24000, 4, 60, 0)]
+    public void CalculateAvailableTime_ReturnsWholeMinutesAndSeconds(
+        int kopecks, int rate, int minutes, int seconds)
+    {
+        var result = ComputerClub.CalculateAvailableTime(kopecks / 100m, rate);
+
+        Assert.Equal((decimal)minutes, result.Minutes);
+        Assert.Equal((decimal)seconds, result.Seconds);
+    }
 }
