@@ -1,0 +1,25 @@
+using System.Diagnostics;
+
+namespace ComputerClubManager;
+
+public class Session
+{
+    public Client Client { get; set; }
+    public Computer Computer { get; set; }
+    public DateTime StartTime { get; set; }
+    public DateTime? EndTime { get; set; }
+    public bool IsActive { get; set; }
+
+    public Stopwatch Timer { get; } = Stopwatch.StartNew();
+    public decimal Paid { get; set; }
+
+    public Session(Client client, Computer computer)
+    {
+        Client = client;
+        Computer = computer;
+        StartTime = DateTime.Now;
+        EndTime = null;
+        IsActive = true;
+        Computer.IsBusy = true;
+    }
+}
