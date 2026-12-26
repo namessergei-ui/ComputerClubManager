@@ -22,4 +22,16 @@ public class Session
         IsActive = true;
         Computer.IsBusy = true;
     }
+
+    public bool End()
+    {
+        if (!IsActive)
+            return false;
+
+        Timer.Stop();
+        EndTime = DateTime.Now;
+        IsActive = false;
+        Computer.IsBusy = false;
+        return true;
+    }
 }

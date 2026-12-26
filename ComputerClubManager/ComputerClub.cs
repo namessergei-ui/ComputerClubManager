@@ -389,13 +389,8 @@ public class ComputerClub
 
     private void EndSession(Session session)
     {
-        if (!session.IsActive)
+        if (!session.End())
             return;
-
-        session.Timer.Stop();
-        session.EndTime = DateTime.Now;
-        session.IsActive = false;
-        session.Computer.IsBusy = false;
 
         Console.WriteLine($"\nPC-{session.Computer.Id:D2} свободен. Оплачено: {session.Paid:F2} руб.");
         Console.WriteLine($"Остаток на счёте: {session.Client.Balance:F2} руб.");
