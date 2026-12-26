@@ -1,5 +1,3 @@
-using System.Globalization;
-
 namespace ComputerClubManager;
 
 public class ComputerClub
@@ -130,33 +128,18 @@ public class ComputerClub
 
         Console.Write("\nВведите сумму пополнения: ");
 
-        string? value = ReadInput()?.Replace(',', '.');
-        if (!decimal.TryParse(value, NumberStyles.AllowDecimalPoint | NumberStyles.AllowLeadingSign,
-                CultureInfo.InvariantCulture, out decimal amount))
+        Deposit? deposit = Deposit.Parse(ReadInput(), out string error);
+        if (deposit == null)
         {
-            Console.WriteLine("Ошибка! Введите корректную сумму.");
+            Console.WriteLine(error);
             return;
         }
 
-        if (amount <= 0)
-        {
-            Console.WriteLine("Сумма пополнения должна быть больше нуля.");
-            return;
-        }
-
-        if (decimal.Round(amount, 2) != amount)
-        {
-            Console.WriteLine("Укажите сумму с точностью до копеек.");
-            return;
-        }
-
-        if (amount > decimal.MaxValue / 100m - client.Balance)
+        if (!client.TryDeposit(deposit))
         {
             Console.WriteLine("Слишком большая сумма пополнения.");
             return;
         }
-
-        client.Balance += amount;
 
         Console.WriteLine("\nБаланс успешно пополнен!");
         Console.WriteLine($"Новый баланс: {client.Balance:F2} руб.");

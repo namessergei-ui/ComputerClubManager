@@ -12,4 +12,13 @@ public class Client
         Name = name;
         Balance = 0;
     }
+
+    public bool TryDeposit(Deposit deposit)
+    {
+        if (deposit.Amount > decimal.MaxValue / 100m - Balance)
+            return false;
+
+        Balance += deposit.Amount;
+        return true;
+    }
 }
