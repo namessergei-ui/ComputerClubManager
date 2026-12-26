@@ -145,13 +145,8 @@ public class ComputerClub
         Console.WriteLine($"Новый баланс: {client.Balance:F2} руб.");
     }
 
-    internal static (decimal Minutes, decimal Seconds) CalculateAvailableTime(
-        decimal balance, decimal pricePerMinute)
-    {
-        decimal minutes = Math.Floor(balance / pricePerMinute);
-        decimal seconds = Math.Floor(balance % pricePerMinute * 60 / pricePerMinute);
-        return (minutes, seconds);
-    }
+    internal static AvailableTime CalculateAvailableTime(
+        decimal balance, decimal pricePerMinute) => new(balance, pricePerMinute);
 
     public void StartSession()
     {
@@ -221,7 +216,7 @@ public class ComputerClub
 
         sessions.Add(session);
 
-        var (availableMinutes, availableSeconds) =
+        AvailableTime available =
             CalculateAvailableTime(client.Balance, computer.Tariff.PricePerMinute);
 
         Console.WriteLine("\n========== СЕССИЯ ЗАПУЩЕНА ==========");
@@ -230,7 +225,7 @@ public class ComputerClub
         Console.WriteLine($"Тариф: {computer.Tariff}");
         Console.WriteLine($"Стоимость минуты: {computer.Tariff.PricePerMinute:F2} руб.");
         Console.WriteLine($"Баланс: {client.Balance:F2} руб.");
-        Console.WriteLine($"Доступное время: {availableMinutes} мин. {availableSeconds} сек.");
+        Console.WriteLine($"Доступное время: {available}");
         Console.WriteLine($"Время начала: {session.StartTime:HH:mm:ss}");
         Console.WriteLine("=====================================");
     }
@@ -364,9 +359,9 @@ public class ComputerClub
         {
             Console.WriteLine($"PC-{s.Computer.Id:D2} | {s.Client.Name} | {s.Computer.Tariff}");
             Console.WriteLine($"Начало: {s.StartTime:HH:mm:ss} | Оплачено: {s.Paid:F2} руб. | Баланс: {s.Client.Balance:F2} руб.");
-            var (minutes, seconds) =
+            AvailableTime remaining =
                 CalculateAvailableTime(s.Client.Balance, s.Computer.Tariff.PricePerMinute);
-            Console.WriteLine($"Осталось: {minutes} мин. {seconds} сек.");
+            Console.WriteLine($"Осталось: {remaining}");
         }
     }
 
