@@ -14,17 +14,17 @@ public class ComputerClub
     {
         for (int i = 1; i <= 5; i++)
         {
-            computers.Add(new Computer(i, "Standard", 2m));
+            computers.Add(new Computer(i, Tariff.Standard));
         }
 
         for (int i = 6; i <= 8; i++)
         {
-            computers.Add(new Computer(i, "VIP", 3m));
+            computers.Add(new Computer(i, Tariff.Vip));
         }
 
         for (int i = 9; i <= 10; i++)
         {
-            computers.Add(new Computer(i, "Bootcamp", 4m));
+            computers.Add(new Computer(i, Tariff.Bootcamp));
         }
     }
 
@@ -47,7 +47,7 @@ public class ComputerClub
                 status = "Свободен";
             }
 
-            Console.WriteLine($"PC-{computer.Id:D2}      {computer.Tariff,-12} {computer.PricePerMinute,-10} {status,-10}");
+            Console.WriteLine($"PC-{computer.Id:D2}      {computer.Tariff,-12} {computer.Tariff.PricePerMinute,-10} {status,-10}");
         }
 
         Console.WriteLine("--------------------------------------------");
@@ -239,13 +239,13 @@ public class ComputerClub
         sessions.Add(session);
 
         var (availableMinutes, availableSeconds) =
-            CalculateAvailableTime(client.Balance, computer.PricePerMinute);
+            CalculateAvailableTime(client.Balance, computer.Tariff.PricePerMinute);
 
         Console.WriteLine("\n========== СЕССИЯ ЗАПУЩЕНА ==========");
         Console.WriteLine($"Клиент: {client.Name}");
         Console.WriteLine($"Компьютер: PC-{computer.Id:D2}");
         Console.WriteLine($"Тариф: {computer.Tariff}");
-        Console.WriteLine($"Стоимость минуты: {computer.PricePerMinute:F2} руб.");
+        Console.WriteLine($"Стоимость минуты: {computer.Tariff.PricePerMinute:F2} руб.");
         Console.WriteLine($"Баланс: {client.Balance:F2} руб.");
         Console.WriteLine($"Доступное время: {availableMinutes} мин. {availableSeconds} сек.");
         Console.WriteLine($"Время начала: {session.StartTime:HH:mm:ss}");
@@ -323,7 +323,7 @@ public class ComputerClub
         foreach (Session s in sessions.Where(s => s.IsActive))
         {
             decimal minutes = s.Timer.ElapsedMilliseconds / 1000m;
-            decimal cost = Math.Floor(minutes * s.Computer.PricePerMinute * 100m) / 100m;
+            decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * 100m) / 100m;
             decimal charge = Math.Min(cost - s.Paid, s.Client.Balance);
 
             s.Client.Balance -= charge;
@@ -382,7 +382,7 @@ public class ComputerClub
             Console.WriteLine($"PC-{s.Computer.Id:D2} | {s.Client.Name} | {s.Computer.Tariff}");
             Console.WriteLine($"Начало: {s.StartTime:HH:mm:ss} | Оплачено: {s.Paid:F2} руб. | Баланс: {s.Client.Balance:F2} руб.");
             var (minutes, seconds) =
-                CalculateAvailableTime(s.Client.Balance, s.Computer.PricePerMinute);
+                CalculateAvailableTime(s.Client.Balance, s.Computer.Tariff.PricePerMinute);
             Console.WriteLine($"Осталось: {minutes} мин. {seconds} сек.");
         }
     }

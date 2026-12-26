@@ -3,15 +3,13 @@ namespace ComputerClubManager;
 public class Computer
 {
     public int Id { get; set; }
-    public string Tariff { get; set; }
-    public decimal PricePerMinute { get; set; }
+    public Tariff Tariff { get; }
     public bool IsBusy { get; set; }
 
-    public Computer(int id, string tariff, decimal pricePerMinute)
+    public Computer(int id, Tariff tariff)
     {
         Id = id;
-        Tariff = tariff;
-        PricePerMinute = pricePerMinute;
+        Tariff = tariff ?? throw new ArgumentNullException(nameof(tariff));
         IsBusy = false;
     }
 }
