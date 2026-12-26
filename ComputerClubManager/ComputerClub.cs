@@ -162,6 +162,14 @@ public class ComputerClub
         Console.WriteLine($"Новый баланс: {client.Balance:F2} руб.");
     }
 
+    internal static (decimal Minutes, decimal Seconds) CalculateAvailableTime(
+        decimal balance, decimal pricePerMinute)
+    {
+        decimal minutes = Math.Floor(balance / pricePerMinute);
+        decimal seconds = Math.Floor(balance % pricePerMinute * 60 / pricePerMinute);
+        return (minutes, seconds);
+    }
+
     public void StartSession()
     {
         Console.WriteLine("\n========== ЗАПУСК ИГРОВОЙ СЕССИИ ==========");
@@ -230,9 +238,8 @@ public class ComputerClub
 
         sessions.Add(session);
 
-        decimal availableMinutes = decimal.Floor(client.Balance / computer.PricePerMinute);
-        decimal availableSeconds = decimal.Floor(
-            client.Balance % computer.PricePerMinute * 60 / computer.PricePerMinute);
+        var (availableMinutes, availableSeconds) =
+            CalculateAvailableTime(client.Balance, computer.PricePerMinute);
 
         Console.WriteLine("\n========== СЕССИЯ ЗАПУЩЕНА ==========");
         Console.WriteLine($"Клиент: {client.Name}");
@@ -374,8 +381,8 @@ public class ComputerClub
         {
             Console.WriteLine($"PC-{s.Computer.Id:D2} | {s.Client.Name} | {s.Computer.Tariff}");
             Console.WriteLine($"Начало: {s.StartTime:HH:mm:ss} | Оплачено: {s.Paid:F2} руб. | Баланс: {s.Client.Balance:F2} руб.");
-            decimal minutes = Math.Floor(s.Client.Balance / s.Computer.PricePerMinute);
-            decimal seconds = Math.Floor(s.Client.Balance % s.Computer.PricePerMinute * 60 / s.Computer.PricePerMinute);
+            var (minutes, seconds) =
+                CalculateAvailableTime(s.Client.Balance, s.Computer.PricePerMinute);
             Console.WriteLine($"Осталось: {minutes} мин. {seconds} сек.");
         }
     }
