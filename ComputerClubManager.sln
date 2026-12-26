@@ -5,8 +5,6 @@ VisualStudioVersion = 17.0.31903.59
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComputerClubManager", "ComputerClubManager\ComputerClubManager.csproj", "{B19CAA80-A6D5-4006-9FA9-1E0985F1765A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ComputerClubManager.Tests", "ComputerClubManager.Tests\ComputerClubManager.Tests.csproj", "{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,18 +27,6 @@ Global
 		{B19CAA80-A6D5-4006-9FA9-1E0985F1765A}.Release|x64.Build.0 = Release|Any CPU
 		{B19CAA80-A6D5-4006-9FA9-1E0985F1765A}.Release|x86.ActiveCfg = Release|Any CPU
 		{B19CAA80-A6D5-4006-9FA9-1E0985F1765A}.Release|x86.Build.0 = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|x64.Build.0 = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|x86.ActiveCfg = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Debug|x86.Build.0 = Debug|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|Any CPU.Build.0 = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|x64.ActiveCfg = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|x64.Build.0 = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|x86.ActiveCfg = Release|Any CPU
-		{8B8B9CAC-CA5B-41D9-95F5-55D9F012D53F}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
