@@ -14,6 +14,8 @@ public class ComputerClub
 
     private const int SessionUpdateIntervalMs = 100;
 
+    private const decimal DemoSecondsPerGameMinute = 1m;
+
     public ComputerClub()
     {
         AddComputers(StandardComputerCount, Tariff.Standard);
@@ -250,7 +252,7 @@ public class ComputerClub
 
     public void RunMenu()
     {
-        Console.WriteLine("Демо: 1 секунда = 1 игровая минута. Данные хранятся до выхода.");
+        Console.WriteLine($"Демо: {DemoSecondsPerGameMinute} секунда = 1 игровая минута. Данные хранятся до выхода.");
         while (true)
         {
             ShowMenu();
@@ -345,7 +347,7 @@ public class ComputerClub
         bool ended = false;
         foreach (Session s in sessions.Where(s => s.IsActive))
         {
-            decimal minutes = s.Timer.ElapsedMilliseconds / 1000m;
+            decimal minutes = s.Timer.ElapsedMilliseconds / (TimeSpan.MillisecondsPerSecond * DemoSecondsPerGameMinute);
             decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * 100m) / 100m;
             decimal charge = Math.Min(cost - s.Paid, s.Client.Balance);
 
