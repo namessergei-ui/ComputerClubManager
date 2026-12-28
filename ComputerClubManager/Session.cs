@@ -19,7 +19,7 @@ public class Session
         Client = client;
         Computer = computer;
         StartTime = DateTime.Now;
-        Computer.IsBusy = true;
+        Computer.Occupy(this);
     }
 
     internal decimal ChargeToTotal(decimal totalCost)
@@ -39,7 +39,7 @@ public class Session
 
         timer.Stop();
         EndTime = DateTime.Now;
-        Computer.IsBusy = false;
+        Computer.Release(this);
         return true;
     }
 }
