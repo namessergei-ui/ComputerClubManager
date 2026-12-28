@@ -16,7 +16,7 @@ public sealed class Deposit
             error = "Ошибка! Введите корректную сумму.";
         else if (amount <= 0)
             error = "Сумма пополнения должна быть больше нуля.";
-        else if (decimal.Round(amount, 2) != amount)
+        else if (decimal.Round(amount, Ruble.DecimalPlaces) != amount)
             error = "Укажите сумму с точностью до копеек.";
         else
         {
