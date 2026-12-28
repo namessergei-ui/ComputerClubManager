@@ -4,11 +4,11 @@ namespace ComputerClubManager;
 
 public class Session
 {
-    public Client Client { get; set; }
-    public Computer Computer { get; set; }
-    public DateTime StartTime { get; set; }
-    public DateTime? EndTime { get; set; }
-    public bool IsActive { get; set; }
+    public Client Client { get; }
+    public Computer Computer { get; }
+    public DateTime StartTime { get; }
+    public DateTime? EndTime { get; private set; }
+    public bool IsActive => EndTime is null;
 
     private readonly Stopwatch timer = Stopwatch.StartNew();
     public long ElapsedMilliseconds => timer.ElapsedMilliseconds;
@@ -19,8 +19,6 @@ public class Session
         Client = client;
         Computer = computer;
         StartTime = DateTime.Now;
-        EndTime = null;
-        IsActive = true;
         Computer.IsBusy = true;
     }
 
@@ -41,7 +39,6 @@ public class Session
 
         timer.Stop();
         EndTime = DateTime.Now;
-        IsActive = false;
         Computer.IsBusy = false;
         return true;
     }
