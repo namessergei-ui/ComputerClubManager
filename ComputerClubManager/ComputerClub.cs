@@ -368,7 +368,7 @@ public class ComputerClub
             return;
         }
 
-        Session? session = sessions.Find(s => s.IsActive && s.Computer.Id == id);
+        Session? session = sessions.Find(s => s.IsActiveOn(id));
         if (session == null)
         {
             Console.WriteLine("На этом компьютере нет активной сессии.");

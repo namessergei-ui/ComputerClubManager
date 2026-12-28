@@ -25,6 +25,9 @@ public class Session
     internal bool IsActiveFor(Client client) =>
         IsActive && Client.Id == client.Id;
 
+    internal bool IsActiveOn(int computerId) =>
+        IsActive && Computer.Id == computerId;
+
     internal decimal ChargeForElapsedMinutes(decimal minutes) =>
         ChargeToTotal(Computer.Tariff.CalculateCost(minutes));
 
