@@ -12,6 +12,8 @@ public class ComputerClub
     private const int VipComputerCount = 3;
     private const int BootcampComputerCount = 2;
 
+    private const int SessionUpdateIntervalMs = 100;
+
     public ComputerClub()
     {
         AddComputers(StandardComputerCount, Tariff.Standard);
@@ -328,7 +330,7 @@ public class ComputerClub
 
         Task<string?> input = Task.Run(() => Console.ReadLine());
 
-        while (!input.Wait(100))
+        while (!input.Wait(SessionUpdateIntervalMs))
         {
             if (UpdateSessions())
                 Console.Write("Продолжите ввод: ");
