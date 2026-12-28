@@ -25,6 +25,9 @@ public class Session
     internal decimal ChargeForElapsedMinutes(decimal minutes) =>
         ChargeToTotal(Computer.Tariff.CalculateCost(minutes));
 
+    internal AvailableTime GetRemainingTime() =>
+        new(Client.Balance, Computer.Tariff.PricePerMinute);
+
     private decimal ChargeToTotal(decimal totalCost)
     {
         if (!IsActive || totalCost <= Paid)

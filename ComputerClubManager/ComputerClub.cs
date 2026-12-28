@@ -166,9 +166,6 @@ public class ComputerClub
         return deposit;
     }
 
-    internal static AvailableTime CalculateAvailableTime(
-        decimal balance, decimal pricePerMinute) => new(balance, pricePerMinute);
-
     public void StartSession()
     {
         Console.WriteLine("\n========== ЗАПУСК ИГРОВОЙ СЕССИИ ==========");
@@ -236,8 +233,7 @@ public class ComputerClub
     {
         Client client = session.Client;
         Computer computer = session.Computer;
-        AvailableTime available =
-            CalculateAvailableTime(client.Balance, computer.Tariff.PricePerMinute);
+        AvailableTime available = session.GetRemainingTime();
 
         Console.WriteLine("\n========== СЕССИЯ ЗАПУЩЕНА ==========");
         Console.WriteLine($"Клиент: {client.Name}");
@@ -401,8 +397,7 @@ public class ComputerClub
         {
             Console.WriteLine($"PC-{s.Computer.Id:D2} | {s.Client.Name} | {s.Computer.Tariff}");
             Console.WriteLine($"Начало: {s.StartTime:HH:mm:ss} | Оплачено: {s.Paid:F2} руб. | Баланс: {s.Client.Balance:F2} руб.");
-            AvailableTime remaining =
-                CalculateAvailableTime(s.Client.Balance, s.Computer.Tariff.PricePerMinute);
+            AvailableTime remaining = s.GetRemainingTime();
             Console.WriteLine($"Осталось: {remaining}");
         }
     }
