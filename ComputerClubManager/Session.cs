@@ -22,7 +22,10 @@ public class Session
         Computer.Occupy(this);
     }
 
-    internal decimal ChargeToTotal(decimal totalCost)
+    internal decimal ChargeForElapsedMinutes(decimal minutes) =>
+        ChargeToTotal(Computer.Tariff.CalculateCost(minutes));
+
+    private decimal ChargeToTotal(decimal totalCost)
     {
         if (!IsActive || totalCost <= Paid)
             return 0;

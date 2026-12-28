@@ -16,5 +16,9 @@ public sealed class Tariff
         PricePerMinute = pricePerMinute;
     }
 
+    internal decimal CalculateCost(decimal minutes) =>
+        Math.Floor(minutes * PricePerMinute * Ruble.KopecksPerRuble)
+        / Ruble.KopecksPerRuble;
+
     public override string ToString() => Name;
 }
