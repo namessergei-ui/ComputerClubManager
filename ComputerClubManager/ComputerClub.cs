@@ -348,7 +348,8 @@ public class ComputerClub
         foreach (Session s in sessions.Where(s => s.IsActive))
         {
             decimal minutes = s.Timer.ElapsedMilliseconds / (TimeSpan.MillisecondsPerSecond * DemoSecondsPerGameMinute);
-            decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * 100m) / 100m;
+            decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * Ruble.KopecksPerRuble)
+                / Ruble.KopecksPerRuble;
             decimal charge = Math.Min(cost - s.Paid, s.Client.Balance);
 
             s.Client.Balance -= charge;

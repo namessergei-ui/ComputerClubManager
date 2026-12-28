@@ -15,7 +15,7 @@ public class Client
 
     public bool TryDeposit(Deposit deposit)
     {
-        if (deposit.Amount > decimal.MaxValue / 100m - Balance)
+        if (deposit.Amount > decimal.MaxValue / Ruble.KopecksPerRuble - Balance)
             return false;
 
         Balance += deposit.Amount;
