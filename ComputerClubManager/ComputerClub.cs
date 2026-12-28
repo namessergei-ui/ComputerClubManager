@@ -347,7 +347,7 @@ public class ComputerClub
         bool ended = false;
         foreach (Session s in sessions.Where(s => s.IsActive))
         {
-            decimal minutes = s.Timer.ElapsedMilliseconds / (TimeSpan.MillisecondsPerSecond * DemoSecondsPerGameMinute);
+            decimal minutes = s.ElapsedMilliseconds / (TimeSpan.MillisecondsPerSecond * DemoSecondsPerGameMinute);
             decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * Ruble.KopecksPerRuble)
                 / Ruble.KopecksPerRuble;
             revenue += s.ChargeToTotal(cost);

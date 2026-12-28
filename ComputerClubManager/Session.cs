@@ -10,7 +10,8 @@ public class Session
     public DateTime? EndTime { get; set; }
     public bool IsActive { get; set; }
 
-    public Stopwatch Timer { get; } = Stopwatch.StartNew();
+    private readonly Stopwatch timer = Stopwatch.StartNew();
+    public long ElapsedMilliseconds => timer.ElapsedMilliseconds;
     public decimal Paid { get; private set; }
 
     public Session(Client client, Computer computer)
@@ -38,7 +39,7 @@ public class Session
         if (!IsActive)
             return false;
 
-        Timer.Stop();
+        timer.Stop();
         EndTime = DateTime.Now;
         IsActive = false;
         Computer.IsBusy = false;
