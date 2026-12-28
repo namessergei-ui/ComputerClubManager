@@ -170,42 +170,38 @@ public class ComputerClub
     {
         Console.WriteLine("\n========== ЗАПУСК ИГРОВОЙ СЕССИИ ==========");
 
-        if (clients.Count == 0)
-        {
-            Console.WriteLine("Зарегистрированных клиентов нет.");
+        Client? client = SelectClient(showList: true);
+        if (client == null || !CanStartSession(client))
             return;
-        }
 
-        ShowClients();
-
-        Console.Write("\nВведите ID клиента: ");
-
-        if (!int.TryParse(ReadInput(), out int clientId))
-        {
-            Console.WriteLine("Ошибка! Введите корректный ID.");
+        Computer? computer = SelectFreeComputer();
+        if (computer == null)
             return;
-        }
 
-        Client? client = clients.Find(c => c.Id == clientId);
+        Session session = new Session(client, computer);
+        sessions.Add(session);
+        ShowSessionStarted(session);
+    }
 
-        if (client == null)
-        {
-            Console.WriteLine("Клиент с таким ID не найден.");
-            return;
-        }
-
-        if (sessions.Any(s => s.Client.Id == clientId && s.IsActive))
+    private bool CanStartSession(Client client)
+    {
+        if (sessions.Any(s => s.Client.Id == client.Id && s.IsActive))
         {
             Console.WriteLine("У клиента уже есть активная сессия.");
-            return;
+            return false;
         }
 
         if (client.Balance <= 0)
         {
             Console.WriteLine("Недостаточно средств. Пополните баланс.");
-            return;
+            return false;
         }
 
+        return true;
+    }
+
+    private Computer? SelectFreeComputer()
+    {
         ShowComputers();
 
         Console.Write("\nВведите номер компьютера: ");
@@ -213,7 +209,7 @@ public class ComputerClub
         if (!int.TryParse(ReadInput(), out int computerId))
         {
             Console.WriteLine("Ошибка! Введите корректный номер компьютера.");
-            return;
+            return null;
         }
 
         Computer? computer = computers.Find(c => c.Id == computerId);
@@ -221,19 +217,22 @@ public class ComputerClub
         if (computer == null)
         {
             Console.WriteLine("Компьютер не найден.");
-            return;
+            return null;
         }
 
         if (computer.IsBusy)
         {
             Console.WriteLine("Этот компьютер уже занят.");
-            return;
+            return null;
         }
 
-        Session session = new Session(client, computer);
+        return computer;
+    }
 
-        sessions.Add(session);
-
+    private static void ShowSessionStarted(Session session)
+    {
+        Client client = session.Client;
+        Computer computer = session.Computer;
         AvailableTime available =
             CalculateAvailableTime(client.Balance, computer.Tariff.PricePerMinute);
 
