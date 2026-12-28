@@ -252,47 +252,74 @@ public class ComputerClub
         Console.WriteLine("Демо: 1 секунда = 1 игровая минута. Данные хранятся до выхода.");
         while (true)
         {
-            Console.WriteLine("""
-
-                ========== COMPUTER CLUB ==========
-                1. Зарегистрировать клиента
-                2. Показать клиентов
-                3. Пополнить баланс
-                4. Показать компьютеры
-                5. Начать игровую сессию
-                6. Показать активные сессии
-                7. Завершить сессию
-                8. Показать выручку
-                0. Выход
-                """);
-            Console.Write("Выберите действие: ");
-
-            switch (ReadInput())
+            ShowMenu();
+            string? choice = ReadInput();
+            if (choice == null)
             {
-                case "1": RegisterClient(); break;
-                case "2": ShowClients(); break;
-                case "3": AddBalance(); break;
-                case "4": ShowComputers(); break;
-                case "5": StartSession(); break;
-                case "6": ShowSessions(); break;
-                case "7": StopSession(); break;
-                case "8": ShowRevenue(); break;
-                case "0":
-                    if (sessions.Any(s => s.IsActive))
-                    {
-                        Console.WriteLine("Сначала завершите активные сессии через пункт 7.");
-                        break;
-                    }
-                    ShowRevenue();
-                    return;
-                case null:
-                    foreach (Session s in sessions.Where(s => s.IsActive))
-                        EndSession(s);
-                    ShowRevenue();
-                    return;
-                default: Console.WriteLine("Выберите пункт от 0 до 8."); break;
+                EndActiveSessions();
+                break;
             }
+
+            if (choice == "0")
+            {
+                if (CanExit())
+                    break;
+                continue;
+            }
+
+            ExecuteCommand(choice);
         }
+
+        ShowRevenue();
+    }
+
+    private static void ShowMenu()
+    {
+        Console.WriteLine("""
+
+            ========== COMPUTER CLUB ==========
+            1. Зарегистрировать клиента
+            2. Показать клиентов
+            3. Пополнить баланс
+            4. Показать компьютеры
+            5. Начать игровую сессию
+            6. Показать активные сессии
+            7. Завершить сессию
+            8. Показать выручку
+            0. Выход
+            """);
+        Console.Write("Выберите действие: ");
+    }
+
+    private void ExecuteCommand(string choice)
+    {
+        switch (choice)
+        {
+            case "1": RegisterClient(); break;
+            case "2": ShowClients(); break;
+            case "3": AddBalance(); break;
+            case "4": ShowComputers(); break;
+            case "5": StartSession(); break;
+            case "6": ShowSessions(); break;
+            case "7": StopSession(); break;
+            case "8": ShowRevenue(); break;
+            default: Console.WriteLine("Выберите пункт от 0 до 8."); break;
+        }
+    }
+
+    private bool CanExit()
+    {
+        if (!sessions.Any(s => s.IsActive))
+            return true;
+
+        Console.WriteLine("Сначала завершите активные сессии через пункт 7.");
+        return false;
+    }
+
+    private void EndActiveSessions()
+    {
+        foreach (Session session in sessions.Where(s => s.IsActive))
+            EndSession(session);
     }
 
     private string? ReadInput()
