@@ -11,7 +11,7 @@ public class Session
     public bool IsActive { get; set; }
 
     public Stopwatch Timer { get; } = Stopwatch.StartNew();
-    public decimal Paid { get; set; }
+    public decimal Paid { get; private set; }
 
     public Session(Client client, Computer computer)
     {
@@ -21,6 +21,16 @@ public class Session
         EndTime = null;
         IsActive = true;
         Computer.IsBusy = true;
+    }
+
+    internal decimal ChargeToTotal(decimal totalCost)
+    {
+        if (!IsActive || totalCost <= Paid)
+            return 0;
+
+        decimal charge = Client.ChargeUpTo(totalCost - Paid);
+        Paid += charge;
+        return charge;
     }
 
     public bool End()

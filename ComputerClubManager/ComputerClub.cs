@@ -350,9 +350,7 @@ public class ComputerClub
             decimal minutes = s.Timer.ElapsedMilliseconds / (TimeSpan.MillisecondsPerSecond * DemoSecondsPerGameMinute);
             decimal cost = Math.Floor(minutes * s.Computer.Tariff.PricePerMinute * Ruble.KopecksPerRuble)
                 / Ruble.KopecksPerRuble;
-            decimal charge = s.Client.ChargeUpTo(cost - s.Paid);
-            s.Paid += charge;
-            revenue += charge;
+            revenue += s.ChargeToTotal(cost);
 
             if (s.Client.Balance == 0)
             {
