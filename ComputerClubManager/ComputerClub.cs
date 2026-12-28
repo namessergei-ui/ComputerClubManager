@@ -185,7 +185,7 @@ public class ComputerClub
 
     private bool CanStartSession(Client client)
     {
-        if (sessions.Any(s => s.Client.Id == client.Id && s.IsActive))
+        if (sessions.Any(s => s.IsActiveFor(client)))
         {
             Console.WriteLine("У клиента уже есть активная сессия.");
             return false;
