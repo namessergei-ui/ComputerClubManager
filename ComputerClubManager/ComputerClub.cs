@@ -8,22 +8,21 @@ public class ComputerClub
 
     private decimal revenue = 0;
 
+    private const int StandardComputerCount = 5;
+    private const int VipComputerCount = 3;
+    private const int BootcampComputerCount = 2;
+
     public ComputerClub()
     {
-        for (int i = 1; i <= 5; i++)
-        {
-            computers.Add(new Computer(i, Tariff.Standard));
-        }
+        AddComputers(StandardComputerCount, Tariff.Standard);
+        AddComputers(VipComputerCount, Tariff.Vip);
+        AddComputers(BootcampComputerCount, Tariff.Bootcamp);
+    }
 
-        for (int i = 6; i <= 8; i++)
-        {
-            computers.Add(new Computer(i, Tariff.Vip));
-        }
-
-        for (int i = 9; i <= 10; i++)
-        {
-            computers.Add(new Computer(i, Tariff.Bootcamp));
-        }
+    private void AddComputers(int count, Tariff tariff)
+    {
+        for (int i = 0; i < count; i++)
+            computers.Add(new Computer(computers.Count + 1, tariff));
     }
 
     public void ShowComputers()
@@ -367,7 +366,7 @@ public class ComputerClub
         if (!sessions.Any(s => s.IsActive))
             return;
 
-        Console.Write("Введите номер компьютера (1–10): ");
+        Console.Write($"Введите номер компьютера (1–{computers.Count}): ");
         if (!int.TryParse(ReadInput(), out int id))
         {
             Console.WriteLine("Введите номер компьютера цифрами.");
