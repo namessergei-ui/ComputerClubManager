@@ -101,39 +101,16 @@ public class ComputerClub
     {
         Console.WriteLine("\n========== ПОПОЛНЕНИЕ БАЛАНСА ==========");
 
-        if (clients.Count == 0)
-        {
-            Console.WriteLine("Зарегистрированных клиентов нет.");
-            return;
-        }
-
-        Console.Write("Введите ID клиента: ");
-
-        if (!int.TryParse(ReadInput(), out int clientId))
-        {
-            Console.WriteLine("Ошибка! Введите корректный ID.");
-            return;
-        }
-
-        Client? client = clients.Find(c => c.Id == clientId);
-
+        Client? client = SelectClient(showList: false);
         if (client == null)
-        {
-            Console.WriteLine("Клиент с таким ID не найден.");
             return;
-        }
 
         Console.WriteLine($"Клиент: {client.Name}");
         Console.WriteLine($"Текущий баланс: {client.Balance:F2} руб.");
 
-        Console.Write("\nВведите сумму пополнения: ");
-
-        Deposit? deposit = Deposit.Parse(ReadInput(), out string error);
+        Deposit? deposit = ReadDeposit();
         if (deposit == null)
-        {
-            Console.WriteLine(error);
             return;
-        }
 
         if (!client.TryDeposit(deposit))
         {
@@ -143,6 +120,47 @@ public class ComputerClub
 
         Console.WriteLine("\nБаланс успешно пополнен!");
         Console.WriteLine($"Новый баланс: {client.Balance:F2} руб.");
+    }
+
+    private Client? SelectClient(bool showList)
+    {
+        if (clients.Count == 0)
+        {
+            Console.WriteLine("Зарегистрированных клиентов нет.");
+            return null;
+        }
+
+        if (showList)
+        {
+            ShowClients();
+            Console.WriteLine();
+        }
+
+        Console.Write("Введите ID клиента: ");
+
+        if (!int.TryParse(ReadInput(), out int clientId))
+        {
+            Console.WriteLine("Ошибка! Введите корректный ID.");
+            return null;
+        }
+
+        Client? client = clients.Find(c => c.Id == clientId);
+
+        if (client == null)
+            Console.WriteLine("Клиент с таким ID не найден.");
+
+        return client;
+    }
+
+    private Deposit? ReadDeposit()
+    {
+        Console.Write("\nВведите сумму пополнения: ");
+
+        Deposit? deposit = Deposit.Parse(ReadInput(), out string error);
+        if (deposit == null)
+            Console.WriteLine(error);
+
+        return deposit;
     }
 
     internal static AvailableTime CalculateAvailableTime(
